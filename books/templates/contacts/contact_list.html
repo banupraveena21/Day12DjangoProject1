@@ -1,0 +1,12 @@
+{% extends 'contacts/base.html' %}
+{% block content %}
+<h2>Your Contacts</h2>
+<a href="{% url 'contact_create' %}">Add Contact</a> | <a href="{% url 'feedback' %}">Send Feedback</a>
+<ul>
+  {% for c in contacts %}
+    <li>{{ c.name }} — {{ c.email }} — {{ c.phone }}</li>
+  {% empty %}
+    <li>No contacts yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
